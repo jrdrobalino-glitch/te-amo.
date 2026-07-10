@@ -1,76 +1,172 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Open when you miss me ❤️</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Para mi persona favorita 💕</title>
+
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #ffd6e7, #fff4f8);
-      color: #333;
+      min-height: 100vh;
+      padding: 20px;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      text-align: center;
-      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe4ec, #fff5f8);
     }
-    .card {
-      background: white;
-      max-width: 520px;
+
+    .app {
       width: 100%;
-      padding: 35px 25px;
+      max-width: 500px;
+      min-height: 350px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      background-color: #ffe4ec;
       border-radius: 24px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+      box-shadow: 0 15px 40px rgba(180, 0, 80, 0.2);
     }
+
     h1 {
-      color: #e91e63;
-      margin-bottom: 10px;
-      font-size: 32px;
+      margin: 5px 0 20px;
+      color: #b40050;
+      font-size: 25px;
+      text-align: center;
     }
-    p {
+
+    #messageArea {
+      flex: 1;
+      min-height: 200px;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+      background-color: #fff5f8;
+      border-radius: 16px;
       font-size: 18px;
-      line-height: 1.7;
-      margin: 14px 0;
+      line-height: 1.6;
+      text-align: center;
+      white-space: pre-line;
     }
-    .heart {
-      font-size: 36px;
-      margin-bottom: 12px;
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
+
     button {
-      margin-top: 18px;
-      background: #e91e63;
-      color: white;
+      padding: 13px 22px;
       border: none;
-      border-radius: 14px;
-      padding: 14px 22px;
+      border-radius: 12px;
+      background-color: #ffb6c1;
+      color: #6f0031;
       font-size: 16px;
+      font-weight: bold;
       cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
     }
+
     button:hover {
-      background: #d81b60;
+      background-color: #ff9eb0;
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    @media (max-width: 500px) {
+      .app {
+        min-height: 500px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      #messageArea {
+        font-size: 17px;
+      }
+
+      button {
+        flex: 1;
+      }
     }
   </style>
 </head>
+
 <body>
-  <div class="card">
-    <div class="heart">❤️</div>
-    <h1>Open when you miss me</h1>
-    <p>Hi baby,</p>
-    <p>
-      I made this little page for you so that whenever you miss me,
-      you can open it and remember how much I love you.
-    </p>
-    <p>
-      No matter where you are or what kind of day you're having,
-      I’m always rooting for you, thinking about you, and loving you.
-    </p>
-    <p>
-      You mean so much to me, and I hope this little surprise makes you smile.
-    </p>
-    <button onclick="alert('I love you more than you know 💕')">Tap me ❤️</button>
-  </div>
+
+  <main class="app">
+    <h1>Una aplicación para ti ❤️</h1>
+
+    <div id="messageArea">
+      Presiona el botón de abajo 💌
+    </div>
+
+    <div class="buttons">
+      <button id="openButton">Abrir 💌</button>
+      <button id="nextButton">Uno más ❤️</button>
+    </div>
+  </main>
+
+  <script>
+    const messages = [
+      "Eres lo mejor que me ha pasado 💕",
+
+      "Te amo más de lo que crees 😊",
+
+      "Mis días son mejores contigo ❤️",
+
+      "Eres mi persona favorita siempre 💖",
+
+      "Gracias por ser la mejor y aguantar mis pedos 💕",
+
+      `Sé que a veces no soy la mejor persona contigo o que puedo tratarte de una forma en la que no te mereces, pero en serio te amo demasiado.
+
+Eres lo mejor que me ha podido pasar. Me has hecho ser una persona feliz y me has ayudado a cambiar ciertas formas de pensar que no me ayudaban.
+
+Gracias a ti quiero mejorar día a día, no solo para mí, sino para nosotros. Sé que no te lo he dicho de una forma tan romántica o dulce, pero te amo demasiado, Olga.
+
+Eres lo mejor que me ha podido pasar y en serio quiero llegar a tener algo contigo; no algo de unos meses. Quiero poder llegar a viejo contigo, formar parte de tu vida y que tú formes parte de la mía.
+
+TE AMO ❤️`
+    ];
+
+    const messageArea = document.getElementById("messageArea");
+    const openButton = document.getElementById("openButton");
+    const nextButton = document.getElementById("nextButton");
+
+    let index = 0;
+
+    openButton.addEventListener("click", function () {
+      messageArea.textContent = messages[0];
+      index = 1;
+    });
+
+    nextButton.addEventListener("click", function () {
+      if (index < messages.length) {
+        messageArea.textContent = messages[index];
+        index++;
+      } else {
+        messageArea.textContent =
+          "Eso es todo por ahora... pero podría escribirte mil razones más 💞";
+        index = 0;
+      }
+    });
+  </script>
+
 </body>
 </html>
